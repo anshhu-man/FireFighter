@@ -1,0 +1,84 @@
+[
+  {
+    "id": "m-001",
+    "sender": "director@company.com",
+    "subject": "Board deck final review",
+    "body": "Need your comments before 11 AM.",
+    "thread_id": "mt-board",
+    "timestamp": "2026-08-04T08:30:00",
+    "urgency_label": "now",
+    "required_owner": "You",
+    "required_action": "Review deck"
+  },
+  {
+    "id": "m-002",
+    "sender": "finance@company.com",
+    "subject": "Expense policy update",
+    "body": "Please read when available.",
+    "thread_id": "mt-fin",
+    "timestamp": "2026-08-04T08:40:00",
+    "urgency_label": "archive"
+  },
+  {
+    "id": "m-003",
+    "sender": "client@acme.com",
+    "subject": "PO clarification",
+    "body": "Can we connect by tomorrow?",
+    "thread_id": "mt-client",
+    "timestamp": "2026-08-04T08:50:00",
+    "urgency_label": "later",
+    "required_owner": "You",
+    "required_action": "Reply with slots"
+  },
+  {
+    "id": "m-004",
+    "sender": "qa@company.com",
+    "subject": "Regression run completed",
+    "body": "No blockers found.",
+    "thread_id": "mt-qa",
+    "timestamp": "2026-08-04T09:00:00",
+    "urgency_label": "archive"
+  },
+  {
+    "id": "m-005",
+    "sender": "security@company.com",
+    "subject": "Rotate API keys",
+    "body": "Mandatory action by EOD.",
+    "thread_id": "mt-sec",
+    "timestamp": "2026-08-04T09:05:00",
+    "urgency_label": "now",
+    "required_owner": "You",
+    "required_action": "Rotate keys"
+  },
+  {
+    "id": "m-006",
+    "sender": "ops@company.com",
+    "subject": "Server patch window",
+    "body": "Please acknowledge deployment slot.",
+    "thread_id": "mt-ops",
+    "timestamp": "2026-08-04T09:10:00",
+    "urgency_label": "later",
+    "required_owner": "You",
+    "required_action": "Acknowledge slot"
+  },
+  {
+    "id": "m-007",
+    "sender": "noreply@events.com",
+    "subject": "Webinar invitation",
+    "body": "Join our webinar next week.",
+    "thread_id": "mt-mkt",
+    "timestamp": "2026-08-04T09:15:00",
+    "urgency_label": "archive"
+  },
+  {
+    "id": "m-008",
+    "sender": "pm@company.com",
+    "subject": "Sprint scope confirmation",
+    "body": "Please confirm story priorities.",
+    "thread_id": "mt-sprint",
+    "timestamp": "2026-08-04T09:20:00",
+    "urgency_label": "now",
+    "required_owner": "You",
+    "required_action": "Confirm priorities"
+  }
+]

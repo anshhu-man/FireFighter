@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inbox-command-center"
+version = "0.1.0"
+description = "OpenEnv RL environment for email triage + summarization"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [
+  {name = "Hackathon Participant"}
+]
+dependencies = [
+  "setuptools>=68",
+  "pydantic>=2.7.0",
+  "openai>=1.40.0",
+  "openenv-core>=0.2.0"
+]
+
+[project.scripts]
+server = "server.app:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["icc_env*"]
