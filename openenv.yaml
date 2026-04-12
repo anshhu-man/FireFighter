@@ -1,0 +1,28 @@
+name: inbox-command-center
+version: 0.1.0
+description: >-
+  Inbox Command Center (ICC) is a real-world email triage and summarization
+  RL environment with deterministic task graders.
+license: Apache-2.0
+tags:
+  - openenv
+  - reinforcement-learning
+  - email-triage
+authors:
+  - name: Hackathon Participant
+tasks:
+  - id: easy
+    difficulty: easy
+    objective: Triage incoming emails and maintain concise thread digest.
+    entrypoint: icc_env.tasks.easy:make
+    grader: icc_env.graders.easy_grader:grade
+  - id: medium
+    difficulty: medium
+    objective: Triage with follow-up scheduling and action-item extraction.
+    entrypoint: icc_env.tasks.medium:make
+    grader: icc_env.graders.medium_grader:grade
+  - id: hard
+    difficulty: hard
+    objective: Handle high-volume inbox with strong triage, summaries, and action tracking.
+    entrypoint: icc_env.tasks.hard:make
+    grader: icc_env.graders.hard_grader:grade

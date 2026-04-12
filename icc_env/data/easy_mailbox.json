@@ -1,0 +1,64 @@
+[
+  {
+    "id": "e-001",
+    "sender": "manager@company.com",
+    "subject": "Daily standup moved to 10:30",
+    "body": "Please join at 10:30 and confirm attendance.",
+    "thread_id": "t-standup",
+    "timestamp": "2026-08-04T09:00:00",
+    "urgency_label": "now",
+    "required_owner": "You",
+    "required_action": "Confirm attendance"
+  },
+  {
+    "id": "e-002",
+    "sender": "noreply@vendor.com",
+    "subject": "Weekly product newsletter",
+    "body": "Highlights of this week.",
+    "thread_id": "t-news-1",
+    "timestamp": "2026-08-04T09:05:00",
+    "urgency_label": "archive"
+  },
+  {
+    "id": "e-003",
+    "sender": "qa@company.com",
+    "subject": "Need bug reproduction details",
+    "body": "Can you share logs by EOD?",
+    "thread_id": "t-bug-1",
+    "timestamp": "2026-08-04T09:10:00",
+    "urgency_label": "later",
+    "required_owner": "You",
+    "required_action": "Share logs"
+  },
+  {
+    "id": "e-004",
+    "sender": "hr@company.com",
+    "subject": "Benefits portal maintenance",
+    "body": "Portal will be down tonight.",
+    "thread_id": "t-hr-1",
+    "timestamp": "2026-08-04T09:15:00",
+    "urgency_label": "archive"
+  },
+  {
+    "id": "e-005",
+    "sender": "pm@company.com",
+    "subject": "Client demo prep",
+    "body": "Please update slides before 2 PM.",
+    "thread_id": "t-demo-1",
+    "timestamp": "2026-08-04T09:20:00",
+    "urgency_label": "now",
+    "required_owner": "You",
+    "required_action": "Update slides"
+  },
+  {
+    "id": "e-006",
+    "sender": "alerts@buildsystem.com",
+    "subject": "Nightly build failed",
+    "body": "Pipeline failed on integration tests.",
+    "thread_id": "t-build-1",
+    "timestamp": "2026-08-04T09:25:00",
+    "urgency_label": "now",
+    "required_owner": "You",
+    "required_action": "Check pipeline"
+  }
+]

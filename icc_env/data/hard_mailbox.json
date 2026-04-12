@@ -1,0 +1,106 @@
+[
+  {
+    "id": "h-001",
+    "sender": "ceo@company.com",
+    "subject": "Quarterly KPI narrative",
+    "body": "Need a concise narrative before noon.",
+    "thread_id": "ht-kpi",
+    "timestamp": "2026-08-04T08:00:00",
+    "urgency_label": "now",
+    "required_owner": "You",
+    "required_action": "Draft KPI narrative"
+  },
+  {
+    "id": "h-002",
+    "sender": "legal@company.com",
+    "subject": "Contract redline pending",
+    "body": "Share your comments by today.",
+    "thread_id": "ht-legal",
+    "timestamp": "2026-08-04T08:05:00",
+    "urgency_label": "later",
+    "required_owner": "You",
+    "required_action": "Send redline comments"
+  },
+  {
+    "id": "h-003",
+    "sender": "it@company.com",
+    "subject": "VPN maintenance notice",
+    "body": "Informational notice for tonight.",
+    "thread_id": "ht-it",
+    "timestamp": "2026-08-04T08:10:00",
+    "urgency_label": "archive"
+  },
+  {
+    "id": "h-004",
+    "sender": "client-a@enterprise.com",
+    "subject": "Renewal call schedule",
+    "body": "Please propose slots for Thursday.",
+    "thread_id": "ht-renewal",
+    "timestamp": "2026-08-04T08:15:00",
+    "urgency_label": "later",
+    "required_owner": "You",
+    "required_action": "Propose call slots"
+  },
+  {
+    "id": "h-005",
+    "sender": "security@company.com",
+    "subject": "Critical CVE patch",
+    "body": "Apply patch in staging immediately.",
+    "thread_id": "ht-sec",
+    "timestamp": "2026-08-04T08:20:00",
+    "urgency_label": "now",
+    "required_owner": "You",
+    "required_action": "Apply staging patch"
+  },
+  {
+    "id": "h-006",
+    "sender": "research@company.com",
+    "subject": "Paper club invite",
+    "body": "Optional invite for Friday.",
+    "thread_id": "ht-club",
+    "timestamp": "2026-08-04T08:25:00",
+    "urgency_label": "archive"
+  },
+  {
+    "id": "h-007",
+    "sender": "finance@company.com",
+    "subject": "Budget variance explanation",
+    "body": "Need rationale for >10% variance.",
+    "thread_id": "ht-budget",
+    "timestamp": "2026-08-04T08:30:00",
+    "urgency_label": "now",
+    "required_owner": "You",
+    "required_action": "Explain variance"
+  },
+  {
+    "id": "h-008",
+    "sender": "ops@company.com",
+    "subject": "Datacenter failover drill",
+    "body": "Acknowledge your participation.",
+    "thread_id": "ht-drill",
+    "timestamp": "2026-08-04T08:35:00",
+    "urgency_label": "later",
+    "required_owner": "You",
+    "required_action": "Acknowledge drill"
+  },
+  {
+    "id": "h-009",
+    "sender": "noreply@tooling.com",
+    "subject": "Monthly usage report",
+    "body": "Automated usage statistics.",
+    "thread_id": "ht-report",
+    "timestamp": "2026-08-04T08:40:00",
+    "urgency_label": "archive"
+  },
+  {
+    "id": "h-010",
+    "sender": "pm@company.com",
+    "subject": "Launch checklist sign-off",
+    "body": "Please sign off final checklist.",
+    "thread_id": "ht-launch",
+    "timestamp": "2026-08-04T08:45:00",
+    "urgency_label": "now",
+    "required_owner": "You",
+    "required_action": "Sign off checklist"
+  }
+]
