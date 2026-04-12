@@ -2,9 +2,12 @@ from __future__ import annotations
 
 import os
 from datetime import datetime, timedelta
-from typing import Callable
+from typing import Any, Callable
 
-from openai import OpenAI
+try:
+    from openai import OpenAI
+except Exception:
+    OpenAI = None  # type: ignore[assignment]
 
 from icc_env.graders.easy_grader import grade as grade_easy
 from icc_env.graders.hard_grader import grade as grade_hard
@@ -19,7 +22,23 @@ MODEL_NAME = os.getenv("MODEL_NAME", "Qwen/Qwen2.5-72B-Instruct")
 HF_TOKEN = os.getenv("HF_TOKEN")
 
 
-def llm_policy(obs, client: OpenAI) -> dict:
+def fallback_policy(obs) -> dict:
+    action_item = None
+    if obs.email.required_owner and obs.email.required_action:
+        action_item = f"{obs.email.required_owner}:{obs.email.required_action}"
+
+    return {
+        "triage_class": "archive",
+        "add_to_summary": f"{obs.email.subject} - {obs.email.required_action or 'informational'}",
+        "add_action_item": action_item,
+        "schedule_followup": None,
+    }
+
+
+def llm_policy(obs, client: Any | None) -> dict:
+    if client is None:
+        return fallback_policy(obs)
+
     prompt = f"""
 You are an inbox triage agent.
 Email Subject: {obs.email.subject}
@@ -43,23 +62,17 @@ Return ONLY one label: now, later, or archive.
     if label not in {"now", "later", "archive"}:
         label = "archive"
 
-    action_item = None
-    if obs.email.required_owner and obs.email.required_action:
-        action_item = f"{obs.email.required_owner}:{obs.email.required_action}"
-
-    return {
-        "triage_class": label,
-        "add_to_summary": f"{obs.email.subject} - {obs.email.required_action or 'informational'}",
-        "add_action_item": action_item,
-        "schedule_followup": (datetime.utcnow() + timedelta(hours=3)).isoformat() if label == "later" else None,
-    }
+    action = fallback_policy(obs)
+    action["triage_class"] = label
+    action["schedule_followup"] = (datetime.utcnow() + timedelta(hours=3)).isoformat() if label == "later" else None
+    return action
 
 
 def _bool(v: bool) -> str:
     return "true" if v else "false"
 
 
-def run_episode(task_name: str, env_factory: Callable, grader: Callable, client: OpenAI) -> None:
+def run_episode(task_name: str, env_factory: Callable, grader: Callable, client: Any | None) -> None:
     rewards: list[float] = []
     step_n = 0
     success = False
@@ -105,9 +118,18 @@ def run_episode(task_name: str, env_factory: Callable, grader: Callable, client:
 
 def main() -> None:
     if not HF_TOKEN:
-        raise EnvironmentError("HF_TOKEN is required.")
+        print("[WARN] HF_TOKEN is missing; using fallback policy.")
 
-    client = OpenAI(base_url=API_BASE_URL, api_key=HF_TOKEN)
+    client = None
+    if OpenAI is None:
+        print("[WARN] openai package not available; using fallback policy.")
+    elif HF_TOKEN:
+        try:
+            client = OpenAI(base_url=API_BASE_URL, api_key=HF_TOKEN)
+        except Exception as e:
+            print(f"[WARN] Failed to initialize OpenAI client: {e}")
+            client = None
+
     run_episode("easy", make_easy, grade_easy, client)
     run_episode("medium", make_medium, grade_medium, client)
     run_episode("hard", make_hard, grade_hard, client)
